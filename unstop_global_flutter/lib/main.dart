@@ -21,7 +21,10 @@ class UnstopGlobalApp extends StatelessWidget {
       title: 'Unstop Global AI',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark(useMaterial3: true).copyWith(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF38BDF8), brightness: Brightness.dark),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF38BDF8),
+          brightness: Brightness.dark,
+        ),
       ),
       home: const GlobalDashboard(),
     );
@@ -34,7 +37,8 @@ class GlobalDashboard extends StatefulWidget {
   State<GlobalDashboard> createState() => _GlobalDashboardState();
 }
 
-class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProviderStateMixin {
+class _GlobalDashboardState extends State<GlobalDashboard>
+    with SingleTickerProviderStateMixin {
   late TabController _tabs;
   String _role = 'AI/ML';
   double _tz = 5.5;
@@ -44,8 +48,14 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
   Map<String, dynamic>? _fx;
   bool _loading = false;
 
-  final _ragCtrl = TextEditingController(text: 'What are US \$5,000 hackathon tax and payout rules for Indian students?');
-  final _pitchCtrl = TextEditingController(text: 'We are building Unstop Global to connect Indian and global developers across timezones.');
+  final _ragCtrl = TextEditingController(
+    text:
+        'What are US \$5,000 hackathon tax and payout rules for Indian students?',
+  );
+  final _pitchCtrl = TextEditingController(
+    text:
+        'We are building Unstop Global to connect Indian and global developers across timezones.',
+  );
   final _nameCtrl = TextEditingController();
   final _countryCtrl = TextEditingController(text: 'India');
   String _lang = 'de';
@@ -84,14 +94,19 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
 
   Future<void> _runFx() async {
     setState(() => _loading = true);
-    final res = await client.global.liveTranslateAndConvert(_pitchCtrl.text, _lang, 5000, _curr);
+    final res = await client.global.liveTranslateAndConvert(
+      _pitchCtrl.text,
+      _lang,
+      5000,
+      _curr,
+    );
     setState(() {
       _fx = jsonDecode(res);
       _loading = false;
     });
   }
 
-    void _joinDialog() {
+  void _joinDialog() {
     String dialogRole = 'Full-Stack';
     double dialogTz = 1.0;
     String dialogLang = 'German/English';
@@ -109,8 +124,18 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextField(controller: _nameCtrl, decoration: const InputDecoration(labelText: 'Full Name (e.g. Yuki Tanaka)')),
-                TextField(controller: _countryCtrl, decoration: const InputDecoration(labelText: 'Country (e.g. Japan, USA, Germany)')),
+                TextField(
+                  controller: _nameCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Full Name (e.g. Yuki Tanaka)',
+                  ),
+                ),
+                TextField(
+                  controller: _countryCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Country (e.g. Japan, USA, Germany)',
+                  ),
+                ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   value: dialogRole,
@@ -123,14 +148,28 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: dialogLang,
-                  decoration: const InputDecoration(labelText: 'Languages Spoken'),
-                  items: ['Hindi/English', 'German/English', 'Japanese/English', 'Spanish/English', 'Mandarin/English', 'Arabic/English']
-                      .map((l) => DropdownMenuItem(value: l, child: Text(l)))
-                      .toList(),
+                  decoration: const InputDecoration(
+                    labelText: 'Languages Spoken',
+                  ),
+                  items:
+                      [
+                            'Hindi/English',
+                            'German/English',
+                            'Japanese/English',
+                            'Spanish/English',
+                            'Mandarin/English',
+                            'Arabic/English',
+                          ]
+                          .map(
+                            (l) => DropdownMenuItem(value: l, child: Text(l)),
+                          )
+                          .toList(),
                   onChanged: (v) => setDialogState(() => dialogLang = v!),
                 ),
                 const SizedBox(height: 12),
-                Text('Timezone: UTC ${dialogTz >= 0 ? "+$dialogTz" : dialogTz}'),
+                Text(
+                  'Timezone: UTC ${dialogTz >= 0 ? "+$dialogTz" : dialogTz}',
+                ),
                 Slider(
                   value: dialogTz,
                   min: -8,
@@ -138,15 +177,29 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
                   divisions: 36,
                   onChanged: (v) => setDialogState(() => dialogTz = v),
                 ),
-                Text('AI Skill: ${(aiSkill * 100).round()}% | Web: ${(webSkill * 100).round()}% | Design: ${(designSkill * 100).round()}%'),
-                Slider(value: aiSkill, onChanged: (v) => setDialogState(() => aiSkill = v)),
-                Slider(value: webSkill, onChanged: (v) => setDialogState(() => webSkill = v)),
-                Slider(value: designSkill, onChanged: (v) => setDialogState(() => designSkill = v)),
+                Text(
+                  'AI Skill: ${(aiSkill * 100).round()}% | Web: ${(webSkill * 100).round()}% | Design: ${(designSkill * 100).round()}%',
+                ),
+                Slider(
+                  value: aiSkill,
+                  onChanged: (v) => setDialogState(() => aiSkill = v),
+                ),
+                Slider(
+                  value: webSkill,
+                  onChanged: (v) => setDialogState(() => webSkill = v),
+                ),
+                Slider(
+                  value: designSkill,
+                  onChanged: (v) => setDialogState(() => designSkill = v),
+                ),
               ],
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancel'),
+            ),
             FilledButton(
               onPressed: () async {
                 final name = _nameCtrl.text.trim();
@@ -168,7 +221,11 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
                   await _loadML();
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('$name ($country • UTC $dialogTz) joined & re-clustered!')),
+                      SnackBar(
+                        content: Text(
+                          '$name ($country • UTC $dialogTz) joined & re-clustered!',
+                        ),
+                      ),
                     );
                   }
                 } catch (e) {
@@ -187,7 +244,6 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -196,7 +252,11 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: FilledButton.icon(onPressed: _joinDialog, icon: const Icon(Icons.person_add), label: const Text('Join Pool')),
+            child: FilledButton.icon(
+              onPressed: _joinDialog,
+              icon: const Icon(Icons.person_add),
+              label: const Text('Join Pool'),
+            ),
           ),
         ],
         bottom: TabBar(
@@ -227,7 +287,12 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
             children: [
               DropdownButton<String>(
                 value: _role,
-                items: ['AI/ML', 'Full-Stack', 'UI/UX', 'Product/Pitch'].map((r) => DropdownMenuItem(value: r, child: Text('Role: $r'))).toList(),
+                items: ['AI/ML', 'Full-Stack', 'UI/UX', 'Product/Pitch']
+                    .map(
+                      (r) =>
+                          DropdownMenuItem(value: r, child: Text('Role: $r')),
+                    )
+                    .toList(),
                 onChanged: (v) {
                   setState(() => _role = v!);
                   _loadML();
@@ -255,10 +320,19 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
                 return Card(
                   child: ListTile(
                     leading: CircleAvatar(child: Text('${d['synergyScore']}%')),
-                    title: Text('${d['name']} (${d['country']}) — ${d['role']}'),
-                    subtitle: Text('Overlap: ${d['overlapHours']} hrs/day • Lang: ${d['lang']}'),
+                    title: Text(
+                      '${d['name']} (${d['country']}) — ${d['role']}',
+                    ),
+                    subtitle: Text(
+                      'Overlap: ${d['overlapHours']} hrs/day • Lang: ${d['lang']}',
+                    ),
                     trailing: FilledButton(
-                      onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Squad Created with ${d['name']}!'))),
+                      onPressed: () =>
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Squad Created with ${d['name']}!'),
+                            ),
+                          ),
                       child: const Text('Connect'),
                     ),
                   ),
@@ -281,7 +355,9 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
           child: ListTile(
             leading: Chip(label: Text('Cluster ${c['clusterId'] + 1}')),
             title: Text('${c['name']} (${c['country']})'),
-            subtitle: Text('${c['clusterLabel']} | AI: ${c['ai']}, Web: ${c['web']}, Design: ${c['design']}'),
+            subtitle: Text(
+              '${c['clusterLabel']} | AI: ${c['ai']}, Web: ${c['web']}, Design: ${c['design']}',
+            ),
           ),
         );
       },
@@ -294,9 +370,19 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TextField(controller: _ragCtrl, decoration: const InputDecoration(border: OutlineInputBorder(), labelText: 'Ask Policy / Tax / Visa Question')),
+          TextField(
+            controller: _ragCtrl,
+            decoration: const InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: 'Ask Policy / Tax / Visa Question',
+            ),
+          ),
           const SizedBox(height: 12),
-          FilledButton.icon(onPressed: _askRag, icon: const Icon(Icons.search), label: const Text('Retrieve Policy (RAG)')),
+          FilledButton.icon(
+            onPressed: _askRag,
+            icon: const Icon(Icons.search),
+            label: const Text('Retrieve Policy (RAG)'),
+          ),
           const SizedBox(height: 16),
           if (_rag != null)
             Card(
@@ -306,7 +392,13 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Source: ${_rag!['citation']} (${_rag!['similarityScore']})', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.lightBlueAccent)),
+                    Text(
+                      'Source: ${_rag!['citation']} (${_rag!['similarityScore']})',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.lightBlueAccent,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     Text(_rag!['answer']),
                   ],
@@ -324,7 +416,14 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TextField(controller: _pitchCtrl, maxLines: 2, decoration: const InputDecoration(border: OutlineInputBorder(), labelText: 'Pitch Message (English)')),
+          TextField(
+            controller: _pitchCtrl,
+            maxLines: 2,
+            decoration: const InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: 'Pitch Message (English)',
+            ),
+          ),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -349,10 +448,13 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
                 onChanged: (v) => setState(() => _curr = v!),
               ),
               const Spacer(),
-              FilledButton(onPressed: _runFx, child: const Text('Translate & Convert')),
+              FilledButton(
+                onPressed: _runFx,
+                child: const Text('Translate & Convert'),
+              ),
             ],
           ),
-                    const SizedBox(height: 16),
+          const SizedBox(height: 16),
           if (_fx != null)
             Card(
               child: Padding(
@@ -360,11 +462,16 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Translated (${_fx!['targetLang']}): ${_fx!['translatedText']}'),
+                    Text(
+                      'Translated (${_fx!['targetLang']}): ${_fx!['translatedText']}',
+                    ),
                     const Divider(),
                     Text(
                       'Live Forex: ${_fx!['originalAmount']} ➔ ${_fx!['convertedInr']}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.greenAccent),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.greenAccent,
+                      ),
                     ),
                   ],
                 ),
@@ -375,4 +482,3 @@ class _GlobalDashboardState extends State<GlobalDashboard> with SingleTickerProv
     );
   }
 }
-
