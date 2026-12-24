@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: unstop_global
+      POSTGRES_PASSWORD: "PZAZk1Hb2TDGrArQJTxFualISM0aHksD"
+    volumes:
+      - unstop_global_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "xWKxFBX5aPoRc0b90PwWj-laqDLBCV3s"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: unstop_global_test
+      POSTGRES_PASSWORD: "0lhCHLYWkPVbsfmeSiQD5AWpYXtzwcJh"
+    volumes:
+      - unstop_global_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "uJKUHqTwwgSaKmTtl1ZDR2bK7iJzgWyx"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  unstop_global_data:
+  unstop_global_test_data:
